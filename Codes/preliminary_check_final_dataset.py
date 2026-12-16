@@ -1,12 +1,12 @@
+import os
 import pandas as pd
 import sys
 
 #======================================================================
 # --- 1. CONFIGURAÇÃO ---
 #======================================================================
-# ▼▼▼ ATENÇÃO: COLOQUE O CAMINHO CORRETO DO SEU ARQUIVO FINAL AQUI ▼▼▼
-caminho_do_seu_dataset_final = r'D:\CliqueEconomia_TCC_DATASET_PRONTO.csv' # Exemplo
-# ▲▲▲ ATENÇÃO: COLOQUE O CAMINHO CORRETO DO SEU ARQUIVO FINAL AQUI ▲▲▲
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+caminho_do_seu_dataset_final = os.path.join(RAIZ, 'Data', 'Processed', 'CliqueEconomia_TCC_DATASET_PRONTO.csv')
 
 #======================================================================
 # --- EXECUÇÃO DA VALIDAÇÃO ---
@@ -14,15 +14,15 @@ caminho_do_seu_dataset_final = r'D:\CliqueEconomia_TCC_DATASET_PRONTO.csv' # Exe
 try:
     print("Iniciando Script Final de Validação de Qualidade...")
     # Usando utf-8-sig para ler corretamente arquivos salvos com essa codificação (padrão dos nossos scripts)
-    df = pd.read_csv(caminho_do_seu_dataset_final, delimiter=';', encoding='utf-8-sig')
+    df = pd.read_csv(caminho_do_seu_dataset_final, delimiter=';', encoding='utf-8-sig', low_memory=False)
     print(f"Dataset com {len(df)} linhas carregado com sucesso.\n")
 except FileNotFoundError:
     print(f"ERRO CRÍTICO: Arquivo não encontrado em '{caminho_do_seu_dataset_final}'")
     print("Por favor, verifique se o nome e o caminho do arquivo na variável 'caminho_do_seu_dataset_final' estão corretos.")
-    sys.exit()
+    sys.exit(1)
 except Exception as e:
     print(f"ERRO ao carregar o arquivo: {e}")
-    sys.exit()
+    sys.exit(1)
 
 # --- 1. VERIFICAÇÃO DE VALORES NULOS ---
 print("\n" + "="*50)

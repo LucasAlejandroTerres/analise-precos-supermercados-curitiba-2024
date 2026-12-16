@@ -1,4 +1,6 @@
 import pandas as pd
+import matplotlib
+matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import matplotlib.ticker as mtick
 import seaborn as sns
@@ -10,13 +12,14 @@ import sys
 #======================================================================
 print("Iniciando a geração do painel de gráficos de evolução temporal...")
 
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 # --- Caminho do Dataset Final ---
-caminho_dataset_pronto = r'D:\CliqueEconomia_TCC_DATASET_PRONTO.csv'
+caminho_dataset_pronto = os.path.join(RAIZ, 'Data', 'Processed', 'CliqueEconomia_TCC_DATASET_PRONTO.csv')
 
 # --- Pasta para salvar os resultados ---
-pasta_resultados = r'D:\resultados_tcc'
-if not os.path.exists(pasta_resultados):
-    os.makedirs(pasta_resultados)
+pasta_resultados = os.path.join(RAIZ, 'Results', 'Graphs')
+os.makedirs(pasta_resultados, exist_ok=True)
 print(f"O gráfico será salvo na pasta: '{pasta_resultados}'")
 
 # --- Definições ---
@@ -30,13 +33,13 @@ SUBCATEGORIAS_PAINEL = [
 # --- 2. CARREGAMENTO E PREPARAÇÃO DOS DADOS ---
 #======================================================================
 try:
-    df = pd.read_csv(caminho_dataset_pronto, delimiter=';', encoding='utf-8-sig')
+    df = pd.read_csv(caminho_dataset_pronto, delimiter=';', encoding='utf-8-sig', low_memory=False)
     df['data_pesquisa'] = pd.to_datetime(df['data_pesquisa'], errors='coerce')
     df.dropna(subset=['data_pesquisa'], inplace=True)
     print(f"Dataset com {len(df)} linhas carregado com sucesso.")
 except FileNotFoundError:
     print(f"ERRO CRÍTICO: Arquivo '{caminho_dataset_pronto}' não encontrado.")
-    sys.exit()
+    sys.exit(1)
 
 #======================================================================
 # --- 3. ANÁLISE E GERAÇÃO DE DADOS PARA O GRÁFICO ---

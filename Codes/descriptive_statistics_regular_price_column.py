@@ -1,14 +1,20 @@
+import os
 import pandas as pd
+import matplotlib
+matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import seaborn as sns
 
 # =======================
 # 1. CARREGAMENTO DO DATASET
 # =======================
-caminho_arquivo = r'D:\resultados_tcc\3_tabela_matriz_competitividade.csv'
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+caminho_arquivo = os.path.join(RAIZ, 'Data', 'Processed', 'CliqueEconomia_TCC_DATASET_PRONTO.csv')
+pasta_graficos = os.path.join(RAIZ, 'Results', 'Graphs')
+os.makedirs(pasta_graficos, exist_ok=True)
 
 # Carrega o arquivo
-df = pd.read_csv(caminho_arquivo, sep=';', encoding='utf-8-sig')
+df = pd.read_csv(caminho_arquivo, sep=';', encoding='utf-8-sig', low_memory=False)
 
 # =======================
 # 2. ESTATÍSTICAS DESCRITIVAS
@@ -26,5 +32,6 @@ plt.title('Boxplot dos Preços Regulares Observados')
 plt.xlabel('Preço (R$)')
 plt.grid(True, axis='x', linestyle='--', linewidth=0.5)
 plt.tight_layout()
-plt.savefig('boxplot_preco_regular.png', dpi=300)
-plt.show()
+caminho_saida = os.path.join(pasta_graficos, 'boxplot_Analise_descritiva_precos.png')
+plt.savefig(caminho_saida, dpi=300)
+plt.close()

@@ -1,41 +1,41 @@
-﻿bairro;rede_mais_barata;custo_minimo_cesta_R$
-Barreirinha;TRIUNFO;33.94
-abranches;PALMEIRA;60.47
-agua verde;ANGELONI;57.55
-alto boqueirao;ATACADÃO;40.2
-atuba;ASSAÍ;51.45
-bacacheri;NACIONAL;58.1
-bairro alto;ATACADÃO;52.06
-batel;NACIONAL;57.85
-bigorrilho;SUPER MUFFATO;56.85
-boa vista;CONDOR;49.41
-boqueirao;AGRICER;50.64
-butiatuvinha;CONDOR;50.74
-cabral;CARREFOUR;59.0
-cachoeira;REDE MASTER;61.56
-cajuru;MINI PREÇO;59.36
-campo comprido;CONDOR;50.73
-campo de santana;JACOMAR;52.9
-capao da imbuia;TOK SUPER;57.37
-capao raso;ATACADÃO;37.25
-centro;NACIONAL;57.53
-cic;ASSAÍ;41.98
-fazendinha;BOM GOSTO;44.24
-guaira;ATACADÃO;43.94
-hauer;MAX ATACADISTA;47.29
-jardim das americas;NACIONAL;63.85
-merces;FESTVAL;60.22
-mossungue;CARREFOUR;52.43
-novo mundo;SUPER GS;38.94
-parolin;ASSAÍ;51.25
-pilarzinho;CONDOR;51.75
-pinheirinho;ASSAÍ;41.26
-portao;ATACADÃO;42.55
-reboucas;CARREFOUR;58.8
-santa felicidade;ATACADÃO;44.06
-sitio cercado;SUPERMERCADO GALVÃO;23.16
-taruma;HARGER;56.36
-tatuquara;TISSI;55.42
-uberaba;CONDOR;49.25
-vila izabel;FESTVAL;59.63
-xaxim;BIG;41.31
+﻿bairro;rede_mais_barata;custo_minimo_cesta_R$;redes_comparadas
+abranches;PALMEIRA;59.85;2
+agua verde;ANGELONI;58.25;1
+alto boqueirao;ATACADÃO;41.86;5
+atuba;CONDOR;50.76;3
+bacacheri;NACIONAL;57.74;1
+bairro alto;SUPER MUFFATO;50.06;4
+barreirinha;SEM CESTA COMPLETA;;0
+batel;NACIONAL;57.55;2
+bigorrilho;SUPER MUFFATO;56.2;2
+boa vista;CONDOR;50.45;1
+boqueirao;JACOMAR;53.91;2
+butiatuvinha;CONDOR;50.25;1
+cabral;SEM CESTA COMPLETA;;0
+cachoeira;REDE MASTER;61.06;1
+cajuru;MINI PREÇO;57.96;1
+campo comprido;CONDOR;49.92;2
+campo de santana;JACOMAR;52.9;3
+capao da imbuia;TOK SUPER;57.07;1
+capao raso;ATACADÃO;39.46;2
+centro;NACIONAL;57.44;1
+cic;ASSAÍ;42.03;6
+fazendinha;BOM GOSTO;45.04;1
+guaira;ATACADÃO;44.16;1
+hauer;SUPER MUFFATO;55.34;1
+jardim das americas;NACIONAL;64.35;1
+merces;FESTVAL;59.62;1
+mossungue;CARREFOUR;51.84;2
+novo mundo;CONDOR;49.4;5
+parolin;ASSAÍ;50.61;1
+pilarzinho;CONDOR;49.31;3
+pinheirinho;ASSAÍ;43.86;4
+portao;ATACADÃO;44.26;3
+reboucas;CARREFOUR;59.61;1
+santa felicidade;ATACADÃO;43.96;2
+sitio cercado;SUPERMERCADOS COLATUSSO;43.23;7
+taruma;ARMAZEM DA MARIA;50.55;3
+tatuquara;BONFIM;54.15;3
+uberaba;CONDOR;48.1;2
+vila izabel;FESTVAL;58.78;1
+xaxim;BIG;41.93;5

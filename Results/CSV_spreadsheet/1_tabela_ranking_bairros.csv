@@ -1,41 +1,41 @@
-﻿bairro;indice_custo_cesta_R$
-jardim das americas;63.85
-abranches;62.38
-cachoeira;61.56
-mossungue;60.45
-merces;60.22
-vila izabel;59.63
-cajuru;59.36
-cabral;59.0
-tatuquara;58.83
-reboucas;58.8
-batel;58.71
-bacacheri;58.1
-agua verde;57.55
-centro;57.53
-capao da imbuia;57.37
-bigorrilho;57.15
-taruma;56.96
-pilarzinho;55.63
-sitio cercado;55.43
-campo de santana;55.24
-xaxim;54.66
-campo comprido;54.66
-boqueirao;53.92
-bairro alto;53.76
-atuba;53.64
-alto boqueirao;53.36
-novo mundo;53.33
-uberaba;52.99
-santa felicidade;52.45
-parolin;51.25
-cic;50.84
-butiatuvinha;50.74
-hauer;50.09
-boa vista;49.41
-portao;48.68
-pinheirinho;48.2
-fazendinha;44.24
-guaira;43.94
-capao raso;40.25
-Barreirinha;33.94
+﻿bairro;indice_custo_cesta_R$;situacao;categorias_com_poucos_dados
+jardim das americas;64.35;completa;
+abranches;61.38;completa;
+cachoeira;61.06;completa;
+mossungue;60.44;completa;
+tatuquara;60.15;completa;
+merces;59.62;completa;
+reboucas;59.61;completa;
+vila izabel;58.78;completa;
+batel;58.34;completa;
+agua verde;58.25;completa;
+cajuru;57.96;completa;
+bacacheri;57.74;completa;
+centro;57.44;completa;
+bigorrilho;57.37;completa;
+capao da imbuia;57.07;completa;
+campo de santana;55.94;completa;
+sitio cercado;55.33;completa;
+xaxim;54.85;completa;
+pilarzinho;54.55;completa;
+bairro alto;54.05;completa;
+campo comprido;54.03;completa;
+boqueirao;53.91;completa;
+santa felicidade;53.65;completa;
+novo mundo;53.45;completa;
+atuba;53.35;completa;
+taruma;53.26;completa;
+alto boqueirao;52.9;completa;
+hauer;52.85;completa;
+uberaba;51.82;completa;
+cic;51.23;completa;
+parolin;50.61;completa;
+boa vista;50.45;completa;
+butiatuvinha;50.25;completa;
+pinheirinho;49.16;completa;
+portao;48.96;completa;
+fazendinha;45.04;completa;
+guaira;44.16;completa;
+capao raso;40.05;completa;
+barreirinha;;incompleta;HORTIFRUTI, CARNES, LATICINIOS_E_FRIOS, LIMPEZA_E_UTILIDADES
+cabral;;incompleta;CARNES

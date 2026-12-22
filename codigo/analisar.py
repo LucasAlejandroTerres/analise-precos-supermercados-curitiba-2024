@@ -14,6 +14,7 @@ CESTA = ['MERCEARIA', 'HORTIFRUTI', 'CARNES', 'LATICINIOS_E_FRIOS', 'LIMPEZA_E_U
 MIN_PRECOS = 30     # preços por categoria para a cesta
 MIN_REDES = 5       # redes vendendo o produto no mês para haver referência
 MIN_PRODUTOS = 100  # produtos comparados para entrar no ranking
+MIN_PRODUTOS_CATEGORIA = 15
 
 
 def carregar():
@@ -38,7 +39,7 @@ def referencia(df):
     return ref.loc[ref['size'] >= MIN_REDES, 'median'].rename('referencia')
 
 
-def comparar(df, chave):
+def comparar(df, chave, minimo=MIN_PRODUTOS):
     """Diferença média, em %, entre o preço de cada rede ou bairro e a referência.
 
     Cada produto pesa igual. A média é geométrica, para que o dobro e a metade do
@@ -55,10 +56,16 @@ def comparar(df, chave):
         'produtos': r['size'],
     }).reindex(sorted(df[chave].unique()))
     tabela['produtos'] = tabela['produtos'].fillna(0).astype(int)
-    tabela.loc[tabela['produtos'] < MIN_PRODUTOS, ['diferenca_%', 'minimo_%', 'maximo_%']] = np.nan
+    tabela.loc[tabela['produtos'] < minimo, ['diferenca_%', 'minimo_%', 'maximo_%']] = np.nan
     tabela = tabela.round(1) + 0.0  # evita -0.0
     tabela['produtos'] = tabela['produtos'].astype(int)
     return tabela.rename_axis(chave).sort_values('diferenca_%')
+
+
+def comparar_categorias(df):
+    """Diferença de cada rede em cada categoria, na mesma escala de comparar()."""
+    partes = {c: comparar(g, 'rede', MIN_PRODUTOS_CATEGORIA)['diferenca_%'] for c, g in df.groupby('categoria')}
+    return pd.DataFrame(partes)[CESTA + ['BEBIDAS']].dropna(how='all').rename_axis('rede')
 
 
 def cesta(df, chave):
@@ -115,6 +122,24 @@ def grafico(tabela, titulo, arquivo):
     plt.close(fig)
 
 
+def grafico_categorias(tabela, arquivo):
+    nomes = ['Mercearia', 'Hortifrúti', 'Carnes', 'Laticínios\ne frios', 'Limpeza', 'Bebidas']
+    fig, ax = plt.subplots(figsize=(9, 0.27 * len(tabela) + 1.4))
+    ax.imshow(tabela, cmap='RdBu_r', vmin=-25, vmax=25, aspect='auto')
+    for (y, x), v in np.ndenumerate(tabela.to_numpy()):
+        if not np.isnan(v):
+            ax.text(x, y, f'{v:+.0f}' if abs(v) >= 0.5 else '0', ha='center', va='center', fontsize=8, color='white' if abs(v) > 17 else 'black')
+    ax.set_xticks(range(len(nomes)), nomes, fontsize=9)
+    ax.set_yticks(range(len(tabela)), tabela.index, fontsize=8)
+    ax.xaxis.tick_top()
+    ax.tick_params(length=0)
+    ax.spines[:].set_visible(False)
+    ax.set_title('Diferença por categoria em relação à mediana da cidade (%)', loc='left', fontsize=12)
+    fig.tight_layout()
+    fig.savefig(SAIDA / arquivo, dpi=150)
+    plt.close(fig)
+
+
 def main():
     SAIDA.mkdir(exist_ok=True)
     df = carregar()
@@ -124,6 +149,7 @@ def main():
     tabelas = {
         'redes': redes,
         'bairros': bairros,
+        'redes_por_categoria': comparar_categorias(iguais).reindex(redes['diferenca_%'].dropna().index),
         'dispersao': dispersao(iguais),
         'cesta_redes': cesta(df, 'rede'),
         'cesta_bairros': cesta(df, 'bairro'),
@@ -132,8 +158,9 @@ def main():
     for nome, tabela in tabelas.items():
         tabela.to_csv(SAIDA / f'{nome}.csv', sep=';', encoding='utf-8-sig')
     grafico(redes, 'Preço por rede, Curitiba, 2024', 'redes.png')
+    grafico_categorias(tabelas['redes_por_categoria'], 'redes_por_categoria.png')
     grafico(bairros, 'Preço por bairro, Curitiba, 2024', 'bairros.png')
-    print(f'{len(tabelas)} tabelas e 2 gráficos em {SAIDA}')
+    print(f'{len(tabelas)} tabelas e 3 gráficos em {SAIDA}')
 
 
 if __name__ == '__main__':

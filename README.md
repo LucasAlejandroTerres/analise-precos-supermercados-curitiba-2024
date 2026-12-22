@@ -1,102 +1,84 @@
-<a id="portuguese"></a>
+# Preços de supermercado em Curitiba, 2024
 
-# Onde é mais barato comprar em Curitiba: preços do varejo por bairro em 2024
+[English](#english)
 
-[English version](#english)
+A Prefeitura de Curitiba publica no Clique Economia os preços coletados em supermercados da cidade. Este projeto usa esses dados para responder onde os mesmos produtos custam menos, por rede e por bairro. Começou como meu trabalho de conclusão de curso em Gestão da Informação na UFPR.
 
-Trabalho de conclusão do curso de Gestão da Informação da UFPR. Usa os preços que a Prefeitura de Curitiba publica no Clique Economia para comparar bairros, redes de supermercado e categorias de produto ao longo de 2024.
-
-A base tem 722.161 preços depois da limpeza, de 47 redes em 40 bairros, coletados em 152 dias entre 02/01 e 17/12/2024.
+São 722.161 preços depois da limpeza, de 47 redes em 40 bairros, coletados em 152 dias de 2024.
 
 ## Resultados
 
-A "cesta" é um índice: a soma do preço mediano de cinco categorias (mercearia, hortifrúti, carnes, laticínios e frios, limpeza e utilidades). Não é o valor de uma compra.
+- **Max Atacadista, BIG, Atacadão e Assaí são as redes mais baratas**, de 9% a 11% abaixo da mediana da cidade. A diferença entre as quatro é pequena, e a ordem muda de um semestre para o outro.
+- **Triunfo é a mais cara**, 12% acima da mediana.
+- **Guaíra e Pinheirinho são os bairros mais baratos.** No Guaíra a única loja pesquisada é um Atacadão. Em Pinheirinho são quatro redes, duas delas entre as mais baratas.
+- **Verduras, legumes e frutas são os produtos em que mais compensa pesquisar.** Arroz e refrigerante são os que menos variam de uma rede para outra.
 
-| Pergunta | Resultado |
+![Diferença de preço por rede](resultados/redes.png)
+
+O traço é a margem de 95%. Em cinza, as redes que não dá para separar da mediana. O gráfico por bairro está em [resultados/bairros.png](resultados/bairros.png).
+
+## Como o preço é comparado
+
+1. Para cada produto em cada mês, calculo a mediana do preço entre as redes. Só entram produtos vendidos por pelo menos 5 redes naquele mês.
+2. Vejo quantos por cento cada rede cobra acima ou abaixo dessa mediana.
+3. Tiro a média geométrica de todos os produtos da rede. Cada produto pesa igual.
+
+Exemplo: se a mediana de um arroz de 5 kg em março é R$ 30 e a rede cobra R$ 27, ela está 10% abaixo naquele produto.
+
+Uma rede ou bairro precisa ter pelo menos 100 produtos comparados. Ficaram de fora Jumbo, Galvão, Zimmer e o bairro Barreirinha. O preço usado é o regular, sem promoção nem clube de fidelidade.
+
+### A métrica do TCC
+
+O TCC usava uma cesta: a soma do preço mediano de cinco categorias (mercearia, hortifrúti, carnes, laticínios e frios, limpeza). O problema é que cada rede tem produtos diferentes na base, e quem cadastra itens menores ou mais simples parece mais barato. O Colatusso era a segunda rede mais barata pela cesta. Comparando os mesmos produtos, ele fica na mediana da cidade.
+
+A cesta continua calculada nas tabelas `cesta_*.csv`, para comparação.
+
+## Tabelas
+
+| Arquivo em `resultados/` | Conteúdo |
 |---|---|
-| Rede mais barata | BIG (R$ 41,93), depois Colatusso (R$ 43,23) e Atacadão (R$ 44,16) |
-| Rede mais cara | Europa (R$ 68,06) |
-| Bairro mais barato | Capão Raso (R$ 40,05) |
-| Bairro mais caro | Jardim das Américas (R$ 64,35) |
-| Categorias com maior dispersão de preço | Bebidas alcoólicas, óleo e azeite, leite |
-
-![Ranking de bairros](Results/Graphs/1_grafico_ranking_bairros.png)
-
-![Matriz de preços por rede e categoria](Results/Graphs/3_grafico_matriz_competitividade_redes_macrocategoria.png)
-
-![Rede mais barata por bairro](Results/Graphs/Ranking_RedesMaisBaratas_Bairro.png)
-
-Todas as tabelas e gráficos estão em [Results](Results/).
+| `redes.csv`, `bairros.csv` | Diferença em relação à mediana, margem e número de produtos |
+| `dispersao.csv` | Quanto o preço do mesmo produto varia entre redes, por subcategoria |
+| `cesta_redes.csv`, `cesta_bairros.csv` | Cesta do TCC. Fica vazia se alguma categoria tem menos de 30 preços |
+| `cesta_mais_barata_por_bairro.csv` | Rede com a menor cesta em cada bairro |
 
 ## Como rodar
 
-Os dados brutos já estão no repositório, em `Data/Raw_data`. Testado com Python 3.11.
+Testado com Python 3.11. Os dados brutos já estão em `dados/`.
 
 ```
-python -m venv .venv
-.venv\Scripts\activate
 pip install -r requirements.txt
-python Codes/rodar_tudo.py
+python codigo/rodar.py
 ```
 
-No Linux ou no Mac, ative o ambiente com `source .venv/bin/activate`. O processo gera cerca de 480 MB de arquivos intermediários em `Data/Processed`, que fica fora do Git.
+Leva menos de um minuto. `consolidar.py` junta os 172 arquivos diários, `classificar.py` limpa e classifica os produtos, `analisar.py` gera os resultados e `verificar.py` para com erro se a conta não fechar.
 
-| Etapa | Script |
-|---|---|
-| Junta os 172 arquivos diários | `01_extract_&_concatenate_data_clique_economia.py` |
-| Limpa, liga cada loja ao bairro e classifica os produtos | `02_dataset_classification_enrichment.py` |
-| Gera as tabelas e os gráficos | `03_final_analysis_thesis.py` e os scripts de gráfico |
-| Confere se o ranking de redes bate com a matriz de preços | `verificar_consistencia.py` |
+## Limites
 
-A última etapa interrompe a execução com erro se alguma tabela divergir.
+- **Bairro com uma rede só mede a rede.** Isso acontece em 17 dos 40 bairros. A coluna `redes` de `bairros.csv` mostra quantas são.
+- **Quatro lojas podem estar no bairro errado**, porque registros da prefeitura discordam: o Festval da Mateus Leme, o Festval da Ney Braga e o Muffato e o Atacadão da Toaldo Túlio. Se estiverem, o bairro mais caro passa a ser São Lourenço. Os mais baratos não mudam. A fonte de cada endereço está em `dados/enderecos_bairros.csv`.
+- **Todo produto pesa igual**, então o resultado não representa o gasto de uma família.
+- **A classificação dos produtos é por palavra-chave** e pode ter erros. Ela afeta a dispersão e a cesta, mas não o ranking de redes e bairros.
+- **Itens marcados como "( + ) BARATO" ficam fora da comparação**, porque são a marca mais barata de cada loja e mudam de uma rede para outra.
 
-## O que mudou em relação à versão entregue à UFPR
+## Versões
 
-A versão entregue em julho de 2025 está guardada na tag [`tcc-ufpr-2025`](https://github.com/LucasAlejandroTerres/analise-precos-supermercados-curitiba-2024/tree/tcc-ufpr-2025). Em dezembro de 2026 as tabelas foram refeitas a partir dos dados brutos, pelos motivos abaixo.
-
-- **Ranking e matriz não batiam.** Os valores divergiam em 42 das 47 redes, porque as tabelas vieram de execuções diferentes. Agora o ranking é calculado a partir da própria matriz.
-- **Cesta incompleta parecia barata.** A soma ignorava categoria sem dados. O Supermercado Galvão aparecia com R$ 23,16 e a Barreirinha com R$ 33,94. Agora cada categoria precisa de pelo menos 30 preços, porque abaixo disso poucos produtos mudam muito a mediana. Quem não atinge o mínimo aparece como incompleto e sem valor: 5 redes (Gigante, Jumbo, Super GS, Galvão e Zimmer) e 2 bairros (Barreirinha e Cabral).
-- **O script de classificação não rodava.** Um nome de variável estava errado e ele dependia de uma planilha de correções manuais que se perdeu. As correções foram reescritas no dicionário do script 02, com base nas descrições dos produtos e nas tabelas antigas. Sem elas, café a vácuo era classificado como carne bovina.
-- **A tabela que ligava loja e bairro se perdeu.** Foi refeita em [`Data/enderecos_bairros.csv`](Data/enderecos_bairros.csv), com a fonte de cada linha.
-- **Saíram arquivos sem script que os gerasse** e um zip de dados que estava vazio. Todos continuam na tag.
-
-Conclusões que mudaram:
-
-| | Versão da UFPR | Versão atual |
-|---|---|---|
-| Rede mais barata | Galvão na tabela, BIG no gráfico (que excluía Galvão e Super GS) | BIG |
-| Bairro mais barato | Barreirinha | Capão Raso |
-| Rede mais barata por bairro | | Mudou em 10 dos 40 bairros, 2 deles por falta de cesta completa |
-| Três categorias com maior dispersão | Bebidas alcoólicas, fermento e misturas, óleo e azeite | Bebidas alcoólicas, óleo e azeite, leite |
-
-## Limites dos dados
-
-- **Os produtos não são os mesmos em todas as redes.** O índice compara medianas de categoria, então uma rede que cadastra itens ou embalagens menores parece mais barata.
-- **O período também varia.** A base não cobre todos os dias do ano, e algumas redes têm poucas coletas: 22 dias no Bom Gosto, 27 no BIG e 33 no Colatusso, contra 120 no Atacadão.
-- **Em 16 bairros só uma rede tem cesta completa.** Nesses casos a "mais barata" é a única comparada. A coluna `redes_comparadas` da tabela 6 mostra quantas são.
-- **Quatro lojas podem estar no bairro errado.** O bairro segue o endereço publicado em 2024 ou, no Atacadão, as tabelas do TCC. Outros registros da prefeitura apontam São Lourenço para o Festval da Rua Mateus Leme, Hauer para o Festval da Ney Braga e São Braz ou Santa Felicidade para o Muffato e o Atacadão da Toaldo Túlio. Com São Lourenço, Hauer e São Braz, seriam 42 bairros, e o mais caro passaria a ser São Lourenço. O mais barato não mudaria.
-- **Uma loja tem endereço incompleto.** O Supermercado Estrela foi colocado no Alto Boqueirão pelo nome da rua.
-- **A classificação é por palavra-chave.** Sobraram 790 preços sem categoria, e pode haver outros erros.
-- **Dispersão não é oscilação no tempo.** O coeficiente de variação da tabela 4 mede a diferença entre os produtos de uma categoria. Leite aparece alto porque junta leite líquido e em pó.
+A versão entregue à UFPR em julho de 2025 está na tag [`tcc-ufpr-2025`](https://github.com/LucasAlejandroTerres/analise-precos-supermercados-curitiba-2024/tree/tcc-ufpr-2025). Em dezembro de 2026 refiz tudo a partir dos dados brutos. As tabelas antigas vinham de execuções diferentes, e redes sem dados em alguma categoria apareciam como as mais baratas. A ligação entre loja e bairro e parte das correções de classificação se perderam e foram refeitas.
 
 ## Autor
 
-Lucas Alejandro Terres. [LinkedIn](https://www.linkedin.com/in/lucasalejandroterres/), lucasalejandroterres@gmail.com
+Lucas Alejandro Terres, [LinkedIn](https://www.linkedin.com/in/lucasalejandroterres/), lucasalejandroterres@gmail.com
 
 ---
 
 <a id="english"></a>
 
-# Where groceries are cheaper in Curitiba: retail prices by neighborhood in 2024
+## English
 
-[Versão em português](#portuguese)
+Which supermarkets and neighborhoods in Curitiba, Brazil, charge less for the same products? This project uses 722,161 prices published by the city in 2024, covering 47 chains and 40 neighborhoods. It started as my undergraduate thesis at UFPR.
 
-Undergraduate thesis in Information Management at UFPR. It uses the prices published by the City of Curitiba (Clique Economia) to compare neighborhoods, supermarket chains and product categories in 2024. After cleaning, the data has 722,161 prices from 47 chains in 40 neighborhoods.
+For each product and month, I take the median price across chains and measure how far each chain is from it, in percent. The result is the geometric mean over all products of the chain.
 
-The "basket" is an index: the sum of the median price of five categories. It is not the cost of an actual purchase. BIG is the cheapest chain (R$ 41.93) and Europa the most expensive (R$ 68.06). Capão Raso is the cheapest neighborhood (R$ 40.05) and Jardim das Américas the most expensive (R$ 64.35).
+Max Atacadista, BIG, Atacadão and Assaí are the cheapest chains, 9% to 11% below the city median. Triunfo is the most expensive, 12% above. In 17 neighborhoods only one chain was surveyed, so the neighborhood result is really that chain's result.
 
-**How to run:** create a virtual environment, run `pip install -r requirements.txt` and then `python Codes/rodar_tudo.py`. The raw data is already in the repository. The last step fails if the chain ranking and the price matrix disagree.
-
-**Changes since the thesis:** the version delivered to UFPR in July 2025 is kept in the tag [`tcc-ufpr-2025`](https://github.com/LucasAlejandroTerres/analise-precos-supermercados-curitiba-2024/tree/tcc-ufpr-2025). In December 2026 all tables were rebuilt from the raw data, because the ranking and the matrix came from different runs. Chains and neighborhoods with fewer than 30 prices in any category are now marked as incomplete and left out of the ranking. The product corrections and the store-to-neighborhood table had been lost and were rebuilt.
-
-**Limits:** products and collection dates differ between chains, 16 neighborhoods have only one chain with a complete basket, and four stores may be assigned to the wrong neighborhood. The Portuguese section has the details.
+To run it: `pip install -r requirements.txt`, then `python codigo/rodar.py`. The thesis version is in the tag [`tcc-ufpr-2025`](https://github.com/LucasAlejandroTerres/analise-precos-supermercados-curitiba-2024/tree/tcc-ufpr-2025).
